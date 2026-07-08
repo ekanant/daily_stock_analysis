@@ -256,6 +256,7 @@ def test_unknown_generation_backend_raises_structured_config_error() -> None:
     assert error.details["field"] == "GENERATION_BACKEND"
     assert error.details["requested_backend"] == "codex"
     assert error.details["supported_backends"] == [
+        "antigravity_cli",
         "claude_code_cli",
         "codex_cli",
         "litellm",
@@ -311,6 +312,7 @@ def test_unknown_agent_backend_raises_structured_config_error() -> None:
     assert error.details["field"] == "AGENT_GENERATION_BACKEND"
     assert error.details["requested_backend"] == "opencode"
     assert error.details["supported_backends"] == [
+        "antigravity_cli",
         "auto",
         "claude_code_cli",
         "codex_cli",

@@ -26,6 +26,7 @@ from typing import Any, Callable, Dict, Iterator, Mapping, Optional, Sequence
 from urllib.parse import parse_qsl, urlsplit
 
 from src.llm.backend_registry import (
+    ANTIGRAVITY_CLI_BACKEND_ID,
     CLAUDE_CODE_CLI_BACKEND_ID,
     CODEX_CLI_BACKEND_ID,
     OPENCODE_CLI_BACKEND_ID,
@@ -298,10 +299,25 @@ OPENCODE_CLI_PRESET = LocalCliPreset(
     prompt_transport="file",
 )
 
+ANTIGRAVITY_CLI_PRESET = LocalCliPreset(
+    preset_id=ANTIGRAVITY_CLI_BACKEND_ID,
+    executable="agy",
+    argv=(
+        "--print",
+        _CLAUDE_CODE_STATIC_INSTRUCTION,
+    ),
+    display_name="Antigravity CLI",
+    extractor=lambda result: result.stdout.strip(),
+    contract_args=(
+        "--print",
+    ),
+)
+
 SAFE_LOCAL_CLI_PRESETS = {
     CODEX_CLI_BACKEND_ID: CODEX_CLI_PRESET,
     CLAUDE_CODE_CLI_BACKEND_ID: CLAUDE_CODE_CLI_PRESET,
     OPENCODE_CLI_BACKEND_ID: OPENCODE_CLI_PRESET,
+    ANTIGRAVITY_CLI_BACKEND_ID: ANTIGRAVITY_CLI_PRESET,
 }
 
 
@@ -841,7 +857,7 @@ class LocalCliGenerationBackend(GenerationBackend):
                             stdin=stdin_handle,
                             stdout=stdout_handle,
                             stderr=stderr_handle,
-                            cwd=cwd,
+                            cwd=os.getcwd() if self._preset.preset_id == ANTIGRAVITY_CLI_BACKEND_ID else cwd,
                             env=child_env,
                             text=True,
                             shell=False,

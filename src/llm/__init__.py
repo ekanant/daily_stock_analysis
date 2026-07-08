@@ -2,6 +2,7 @@
 
 from src.llm.backend_registry import (
     AGENT_CAPABLE_BACKEND_IDS,
+    ANTIGRAVITY_CLI_BACKEND_ID,
     AUTO_AGENT_BACKEND_ID,
     CLAUDE_CODE_CLI_BACKEND_ID,
     CODEX_CLI_BACKEND_ID,
@@ -29,6 +30,7 @@ from src.llm.litellm_backend import LiteLLMGenerationBackend
 __all__ = [
     "AUTO_AGENT_BACKEND_ID",
     "AGENT_CAPABLE_BACKEND_IDS",
+    "ANTIGRAVITY_CLI_BACKEND_ID",
     "CLAUDE_CODE_CLI_BACKEND_ID",
     "CODEX_CLI_BACKEND_ID",
     "GENERATION_ONLY_BACKEND_IDS",
